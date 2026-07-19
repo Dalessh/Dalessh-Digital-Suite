@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of Dalessh BusinessOS",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique user ID"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address"
+        },
+        "password": {
+          "type": "string",
+          "description": "The user's local login password"
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the user"
+        },
+        "role": {
+          "type": "string",
+          "description": "The user's organizational title"
+        },
+        "tenantId": {
+          "type": "string",
+          "description": "The associated SaaS tenant ID"
+        }
+      },
+      "required": ["id", "email", "password", "name", "role", "tenantId"]
+    },
+    "Tenant": {
+      "title": "Tenant",
+      "description": "An isolated business company account",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique tenant ID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Company name"
+        },
+        "domain": {
+          "type": "string",
+          "description": "SaaS domain"
+        },
+        "industry": {
+          "type": "string",
+          "description": "Business vertical/industry"
+        },
+        "plan": {
+          "type": "string",
+          "description": "SaaS subscription tier"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Default business currency code"
+        },
+        "logoColor": {
+          "type": "string",
+          "description": "Gradient visual colors"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "SaaS tenant creation date"
+        }
+      },
+      "required": ["id", "name", "domain", "industry", "plan", "currency", "logoColor", "createdAt"]
+    },
+    "TenantData": {
+      "title": "TenantData",
+      "description": "The active ledger including customers, leads, invoices, inventory, payroll, and projects",
+      "type": "object",
+      "properties": {
+        "customers": {
+          "type": "array",
+          "description": "CRM customer contacts"
+        },
+        "leads": {
+          "type": "array",
+          "description": "Sales leads tracking"
+        },
+        "invoices": {
+          "type": "array",
+          "description": "Invoicing ledger"
+        },
+        "inventory": {
+          "type": "array",
+          "description": "Inventory ledger and warehouse SKU lists"
+        },
+        "employees": {
+          "type": "array",
+          "description": "Employee database and monthly payroll metadata"
+        },
+        "projects": {
+          "type": "array",
+          "description": "Project boards and nested tasks"
+        },
+        "calendarEvents": {
+          "type": "array",
+          "description": "Business schedule events"
+        },
+        "workflows": {
+          "type": "array",
+          "description": "Workflow trigger setups"
+        },
+        "auditLogs": {
+          "type": "array",
+          "description": "Detailed business OS audit trails"
+        }
+      },
+      "required": [
+        "customers",
+        "leads",
+        "invoices",
+        "inventory",
+        "employees",
+        "projects",
+        "calendarEvents",
+        "workflows",
+        "auditLogs"
+      ]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and metadata"
+    },
+    "tenants/{tenantId}": {
+      "schema": "Tenant",
+      "description": "Tenant profile configurations"
+    },
+    "tenantData/{tenantId}": {
+      "schema": "TenantData",
+      "description": "Detailed business OS databases for a single tenant"
+    }
+  }
+}

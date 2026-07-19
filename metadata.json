@@ -1,0 +1,6 @@
+{
+  "name": "Dalessh BusinessOS",
+  "description": "An enterprise-grade, multi-tenant Business Operating System (SaaS) featuring CRM, Billing & Invoicing, Inventory, HR & Payroll, Projects, Calendar, and a real-time Gemini AI Advisor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
